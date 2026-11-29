@@ -7,6 +7,26 @@
 <img width="2828" height="1436" alt="image" src="https://github.com/user-attachments/assets/7003922b-d677-4a02-bb28-dd5e859f2903" />
 
 
+## 구현과 검증 요약
+
+이태식은 **공통 상태·입력 인터페이스(C1~C5), 모듈 통합, 입력/시연·주행(R1~R5)**을 담당했습니다. 공식 팀장은 김성진이며, 아래 표에 팀원별 담당을 구분했습니다.
+
+- **경계 조건 검증**: 수신 후 499/500ms, 첫 수신 전, 범위 밖 입력, 정상 복귀를 구분해 시험합니다.
+- **재실행 결과(2026-11-29)**: Linux 네이티브 `make test scenarios`에서 테스트 함수 128개, 검사 552개, 실패 0개, 시나리오 7개 통과.
+- [실행 로그](docs/validation/native-20261129.log) · [환경/소스 커밋 및 집계](docs/validation/native-20261129.json)
+- 검증 범위는 PC 시뮬레이터의 C 로직입니다. 실제 ECU/CAN 버스 시험이나 차량 안전 인증 결과가 아니며, 이번 기록에는 브라우저·WebAssembly 재실행이 포함되지 않습니다.
+
+## 네이티브 테스트부터 실행하기
+
+Linux 또는 WSL에서 Git, GCC, Make를 준비합니다. 아래 검증에는 emsdk가 필요하지 않습니다.
+
+```bash
+git clone https://github.com/taesik-lee303/vehicle-body-control.git
+cd vehicle-body-control
+make test
+make scenarios
+```
+
 ## 팀
 | 이름 | GitHub | 담당 |
 |---|---|---|
@@ -50,9 +70,9 @@ Windows는 **WSL Ubuntu 안에서** 진행합니다 (저장소도 WSL 안, 예: 
    ```bash
    sudo apt update && sudo apt install -y build-essential python3 git
    ```
-2. 저장소 받기 (GitHub 관리자의 초대를 먼저 수락합니다)
+2. 공개 저장소 받기 (위에서 이미 받았다면 생략합니다)
    ```bash
-   gh repo clone taesik-lee303/vehicle-body-control
+   git clone https://github.com/taesik-lee303/vehicle-body-control.git
    cd vehicle-body-control
    ```
 3. Emscripten(emsdk) 설치: C 코어를 브라우저에서 돌리기 위한 컴파일러입니다. 약 1GB, 몇 분 걸립니다.
@@ -72,7 +92,7 @@ three.js와 지도·하늘·텍스처 자원은 저장소에 들어 있어 인�
 `sim/build/vbc.js`는 빌드 결과물이라 저장소에 없습니다. C 코드를 바꾸면 `make sim`(또는 `make wasm`)으로 다시 만들고 브라우저를 새로고침합니다.
 
 ## 시연 시나리오
-요구사항 묶음별로 나눈 시나리오 4개입니다. 각 파일은 초기 상태(C5)에서 단독으로 재생되고, 모든 `expect`가 통과합니다.
+사양서 요구사항 시나리오 4개와 추가 실험 시나리오 3개입니다. 각 파일은 초기 상태(C5)에서 단독으로 재생됩니다. 위 네이티브 실행 기록에서 7개 모두 통과했습니다.
 
 | 파일 | 내용 | 확인하는 요구사항 (재생 순서) |
 |---|---|---|
@@ -80,6 +100,9 @@ three.js와 지도·하늘·텍스처 자원은 저장소에 들어 있어 인�
 | `Z02_W_wipers.txt` | 와이퍼 | W5 → W2 → W3 |
 | `Z03_D_doors.txt` | 도어·잠금·경고 | D1 → D2 → D3 → D4 → D5 |
 | `Z04_R_drive.txt` | 주행 | R1 → R2 → R3 → R4 → R5 |
+| `Z05_S_traffic_jam.txt` | 정체·정지·재출발 | 사양서 밖 Stop & Go 실험 |
+| `Z06_S_pedestrian.txt` | 보행자 횡단 | 사양서 밖 Stop & Go 실험 |
+| `Z07_S_cut_in.txt` | 끼어들기 | 사양서 밖 Stop & Go 실험 |
 
 재생 방법은 세 가지이고, 판정 시각과 결과는 모두 같습니다.
 - **화면**: 툴박스 **시나리오**에서 파일을 골라 ▶. 지금 확인하는 요구사항(파일의 `#@` 줄)이 이벤트 로그에 빨간색 `▶ L2 — ...`로 표시되고, `expect` 결과가 ✔/✘로 찍힙니다.

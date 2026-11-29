@@ -1,0 +1,15 @@
+name: Native C verification
+on:
+  push:
+    paths: ['src/**', 'tests/**', 'scenarios/**', 'Makefile', '.github/workflows/native-tests.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify C1-C5, L, W, D, R and experimental scenarios
+        run: make test scenarios

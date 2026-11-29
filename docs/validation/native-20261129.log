@@ -1,0 +1,177 @@
+mkdir -p build
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/adas_map.o src/adas_map.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/adas_stopgo.o src/adas_stopgo.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/common.o src/common.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/console.o src/console.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/dashboard.o src/dashboard.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/doors.o src/doors.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/drive.o src/drive.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/env_radar.o src/env_radar.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/env_world.o src/env_world.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/lighting.o src/lighting.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/radar_frame.o src/radar_frame.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/sim_api.o src/sim_api.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/vbc.o src/vbc.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/wipers.o src/wipers.c
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_common tests/test_common.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_console tests/test_console.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_doors tests/test_doors.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_drive tests/test_drive.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_lighting tests/test_lighting.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_radar tests/test_radar.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_sim_api tests/test_sim_api.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -o build/test_stopgo tests/test_stopgo.c build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o -lm
+== C1~C5 공통 규칙
+  PASS c5_initial_outputs
+  PASS c2_before_first_rx_counts_from_start
+  PASS c2_out_of_range_is_fault_immediately
+  PASS c2_interruption_and_recovery
+  PASS c3_speed_range
+  PASS c3_each_of_speed_gear_ignition_must_be_fresh
+  PASS c4_before_first_rx_counts_from_start
+  PASS c4_any_vehicle_signal_lost_means_ignition_off
+  PASS c4_lux_or_rain_loss_is_not_rx_lost
+  PASS c1_hold_timer_boundary_and_restart
+  53 checks, 0 failures
+== F 터미널 입력
+  PASS init_is_c5_and_signals_sent_at_0
+  PASS wait_keeps_resending_periodic_signals
+  PASS value_change_is_sent_at_current_time
+  PASS cut_and_resume_drive_c4
+  PASS cut_lux_drives_c2_and_value_kept_for_resume
+  PASS out_of_range_values_are_sent_as_is
+  PASS driver_controls
+  PASS invalid_commands_are_rejected_without_side_effects
+  PASS expect_counts_mismatches
+  PASS reset_returns_to_c5
+  71 checks, 0 failures
+== D 도어·잠금
+  PASS d_initial_unlocked
+  PASS d3_lock_at_15kmh
+  PASS d3_keeps_lock_when_slow
+  PASS d3_out_of_range_speed_does_not_lock
+  PASS d3_no_speed_no_lock
+  PASS d2_gear_p_unlocks
+  PASS d2_ignition_off_unlocks
+  PASS d2_beats_d3
+  PASS d1_rx_lost_keeps_locked
+  PASS d1_rx_lost_keeps_unlocked
+  PASS d1_recovery_resumes_d2
+  15 checks, 0 failures
+== R1~R5 주행 모델
+  PASS r1_ignition_off_car_does_not_move
+  PASS r1_ignition_only_changes_at_standstill
+  PASS r2_gear_only_changes_at_speed_zero
+  PASS r3_drive_accelerates_forward
+  PASS r3_reverse_accelerates_as_speed_magnitude
+  PASS r3_park_and_neutral_do_not_move
+  PASS r4_brake_stops_at_zero
+  PASS r4_brake_has_priority_over_throttle
+  PASS r4_coasts_slowly_without_pedals
+  PASS r5_forward_max_250
+  PASS r5_reverse_max_20
+  PASS console_drive_mode_sends_speed_to_core
+  PASS console_rejects_gear_and_ignition_while_moving
+  PASS console_speed_command_blocked_in_drive_mode
+  PASS console_drive_on_takes_over_panel_state
+  PASS console_expect_speed_gear_ign
+  54 checks, 0 failures
+== L 조명
+  PASS l1_ignition_off_headlight_off
+  PASS l1_beats_l5_and_l2
+  PASS l1_rx_lost_counts_as_ignition_off
+  PASS l1_ignition_cycle_clears_previous_state
+  PASS l4_on_stays_on_even_when_bright
+  PASS l4_off_stays_off_even_when_dark
+  PASS l4_switch_change_applies_next_cycle
+  PASS l5_before_first_rx_counts_from_start
+  PASS l5_out_of_range_is_fault_immediately
+  PASS l5_beats_l4_off
+  PASS l5_lamp_shows_even_when_ignition_off
+  PASS l5_interruption_recovery_and_timer_restart
+  PASS l2_dark_1s_turns_on
+  PASS l2_lux_boundary_1000_is_not_dark
+  PASS l2_interruption_restarts_count
+  PASS l2_counts_only_while_switch_is_auto
+  PASS l2_counts_only_while_ignition_on
+  PASS l3_bright_3s_turns_off
+  PASS l3_lux_boundary_1500_is_not_bright
+  PASS l3_between_1000_and_1500_keeps_previous_state
+  PASS l3_interruption_restarts_count
+  PASS l3_not_applied_when_switch_is_on_or_off
+  PASS l6_wiper_10s_turns_on
+  PASS l6_every_non_stop_level_counts_as_working
+  PASS l6_stays_on_while_wiper_works_even_when_bright
+  PASS l6_interruption_restarts_count
+  PASS l6_after_wiper_stops_keeps_previous_state
+  PASS l6_counting_continues_while_higher_rule_decides
+  PASS l6_counting_continues_during_lux_fault
+  PASS l6_c1_counts_in_higher_rule_then_l3_already_satisfied
+  PASS l6_does_not_apply_for_switch_off_or_on
+  PASS l6_counts_only_while_ignition_on
+  104 checks, 0 failures
+test_radar
+  PASS xh1_object_outside_fov_gives_no_points
+  PASS xh4_occluded_car_is_hidden
+  PASS xh5_doppler_matches_relative_speed
+  PASS xh6_same_seed_same_frames
+  PASS xh8_fault_modes
+  PASS xc1_timeout_boundary
+  PASS xc1_repeated_counter_is_not_new
+  PASS xc6_unknown_then_fault_without_frames
+  PASS xc2_blocked_status_is_fault
+  PASS xc3_out_of_range_points_dropped_radar_ok
+  PASS xc7_stuck_boundary
+  PASS xc7_not_counted_when_standing_still
+  PASS xc8_recovery_boundary
+  PASS xm4_confirmed_on_third_cycle
+  PASS xm5_coast_boundary
+  PASS xm6_high_boundary
+  PASS xm6_low_boundary
+  PASS xm8_path_boundary
+  PASS xm10_map_status
+  PASS xm8_curved_path_from_yaw_rate
+  PASS path_pose_follows_curve
+  PASS path_lane_clamp_keeps_cars_on_road
+  PASS external_ego_projects_onto_path
+  PASS radar_sees_car_on_curve
+  PASS lane_names_resolve_to_real_lanes
+  PASS triggered_lane_moves
+  164 checks, 0 failures
+== 브라우저용 API
+  PASS initial_state_json
+  PASS exec_and_advance
+  PASS advance_carries_remainder
+  PASS door_and_switches_in_json
+  19 checks, 0 failures
+test_stopgo
+  PASS xs1_engage_speed_boundary
+  PASS xs1_engage_at_standstill_needs_lead_within_20m
+  PASS xs1_no_engage_with_door_open_or_brake_or_radar_unknown
+  PASS xs2_set_speed
+  PASS xs3_cruise_limits
+  PASS xs4_jerk_limit
+  PASS xs5_stop_enters_hold
+  PASS xs6_xs7_auto_go_boundary
+  PASS xs7_wait_res_and_go_alert
+  PASS xs8_long_stop
+  PASS xs8_door_open_while_stopped_keeps_hold
+  PASS xs9_obstacle_within_5m_blocks
+  PASS xs9_crossing_seen_by_corner_blocks
+  PASS xs10_driver_intervention
+  PASS xs11_overspeed_release_boundary
+  PASS xs11_fr_fault_releases
+  PASS xs12_ttc_boundary
+  PASS xs13_corner_faults
+  PASS xr_drive_request_priority
+  72 checks, 0 failures
+ALL TESTS PASSED
+cc -Isrc -std=c11 -Wall -Wextra -Wpedantic -g -c -o build/main.o src/main.c
+cc -std=c11 -Wall -Wextra -Wpedantic -g -o build/vbc build/adas_map.o build/adas_stopgo.o build/common.o build/console.o build/dashboard.o build/doors.o build/drive.o build/env_radar.o build/env_world.o build/lighting.o build/radar_frame.o build/sim_api.o build/vbc.o build/wipers.o build/main.o -lm
+  PASS scenarios/Z01_L_lighting.txt
+  PASS scenarios/Z02_W_wipers.txt
+  PASS scenarios/Z03_D_doors.txt
+  PASS scenarios/Z04_R_drive.txt
+  PASS scenarios/Z05_S_traffic_jam.txt
+  PASS scenarios/Z06_S_pedestrian.txt
+  PASS scenarios/Z07_S_cut_in.txt
