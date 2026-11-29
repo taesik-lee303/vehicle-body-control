@@ -1,0 +1,11 @@
+{
+  "source_commit": "3d082a817bf14f6ed7ba191760fb70aa7899e059",
+  "date": "2026-11-29",
+  "command": "make test scenarios",
+  "scope": "Linux native; browser, WebAssembly and hardware not rerun",
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "test_functions": 128,
+  "checks": 552,
+  "failures": 0,
+  "scenario_pass": 7
+}
